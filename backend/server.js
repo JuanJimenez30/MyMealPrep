@@ -3,6 +3,7 @@ require("dotenv").config();
 const express= require("express");
 const cors = require("cors");
 const pool = require("./config/db");
+const recipeRoutes = require("./routes/recipeRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,8 @@ app.get("/api/db-test", async (req, res)=> {
         res.status(500).json({message: "Database connection failed."});
     }
 });
+
+app.use("/api/recipes", recipeRoutes);
 
 //starting the server
 app.listen(PORT, ()=> {console.log(`MyMealPrep server is running on port ${PORT}`);});
