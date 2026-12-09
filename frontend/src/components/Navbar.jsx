@@ -18,12 +18,15 @@ function NavBar() {
                 <li>
                     <Link to='/'>Home</Link>
                 </li>
+
                 <li>
                     <Link to='/discover'>Discover</Link>
                 </li>
+
                 <li>
                     <Link to='/myMeals'>My Meals</Link>
                 </li>
+                
             </ul>
 
             {/* Login button */}
