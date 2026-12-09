@@ -5,7 +5,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Discover from './pages/Discover';
 import RecipeDetails from './pages/RecipeDetails';
-import MyMeals from './pages/MyMeals'
+import MyMeals from './pages/MyMeals';
 
 import './App.css'
 
@@ -14,7 +14,7 @@ function App() {
     <BrowserRouter>
 
       <div className="app">
-        
+
         <NavBar></NavBar>
 
         <main className="main-content">

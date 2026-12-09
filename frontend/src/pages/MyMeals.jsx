@@ -16,8 +16,12 @@ function MyMeals() {
         }
     ]);
 
+    const [editingId, setEditingId] = useState(null);
+    const [rating, setRating] = useState(1);
+    const [notes, setNotes] = useState("");
+
     const handleEdit = (recipe) => {
-        setEditingID(recipe.id);
+        setEditingId(recipe.id);
         setRating(recipe.rating);
         setNotes(recipe.notes);
     }
@@ -27,7 +31,7 @@ function MyMeals() {
 
         setRecipes((previousRecipes) => previousRecipes.map((recipe) => recipe.id === id ? { ...recipe, rating, notes } : recipe));
 
-        setEditingID(null);
+        setEditingId(null);
     }
 
     function handleDelete(id) {
@@ -38,7 +42,7 @@ function MyMeals() {
 
     return (
         <div className="my-meals-page">
-            <section className="my=meals-header">
+            <section className="my-meals-header">
                 <h1>My Meals</h1>
 
                 <p>My personal saved collection of meals</p>
@@ -61,7 +65,7 @@ function MyMeals() {
 
                             <Link to={`/recipe/${recipe.meal_id}`}>View Meal</Link>
 
-                            {editingID === recipe.id ? (
+                            {editingId === recipe.id ? (
                                 <form className="edit-meal-form" onSubmit={(event) => handleUpdate(event, recipe.id)}>
                                     <label>
                                         Rating:
@@ -76,17 +80,20 @@ function MyMeals() {
 
                                     <label>
                                         Notes:
-                                        <textArea value={notes} onChange={(event) => setNotes(event.target.value)}></textArea>
+                                        <textarea 
+                                        value={notes} 
+                                        onChange={(event) => setNotes(event.target.value)}>
+                                        </textarea>
                                     </label>
 
                                     <button type="submit">Save changes</button>
 
-                                    <button type="button" onClick={() => setEditingID(null)}>Cancel</button>
+                                    <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
                                 </form>
                             ) : (<div className="saved-meal-info">
                                 <p>Rating: {recipe.rating}/5</p>
 
-                                <p>Notes: {recipe.notes || "No notes added."}</p>)
+                                <p>Notes: {recipe.notes || "No notes added."}</p>
                                 <button type="button" onClick={() => handleEdit(recipe)}>Edit Recipe</button>
                                 <button type="button" onClick={() => handleDelete(recipe.id)}>Remove</button>
                             </div>

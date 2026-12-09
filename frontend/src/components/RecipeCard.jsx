@@ -11,8 +11,8 @@ function RecipeCard({recipe}){
             <div className="recipe-card-content">
                 <h2>{recipe.strMeal}</h2>
 
-                <p>Category: {recipe.strCategory}</p>
-                <p>Cuisine: {recipe.strArea}</p>
+                <p>Category: {recipe.strCategory || "Unknown"}</p>
+                <p>Cuisine: {recipe.strArea || "Unknown"}</p>
 
                 <Link to={`/recipe/${recipe.idMeal}`} className="recipe-bttn">View Recipe</Link>
             </div>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 function Footer() {
     return (
-        <footer>
+        <footer className="footer">
             <div className="content-footer">
 
                 <div className="about">
@@ -32,7 +32,7 @@ function Footer() {
             </div>
 
             <div className="footer-bottom">
-                <p>&copy; {new Date().getFullYear} MyMealPrep. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} MyMealPrep. All rights reserved.</p>
             </div>
 
         </footer>
