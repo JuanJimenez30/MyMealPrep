@@ -98,3 +98,5 @@ function MyMeals() {
         </div>
     );
 }
+
+export default MyMeals;

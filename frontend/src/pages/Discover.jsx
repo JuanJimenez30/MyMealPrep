@@ -9,7 +9,7 @@ function Discover() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    async function  fetchRecipes(){
+    async function  fetchRecipes(searchTerm){
         setLoading(true);
         setError("");
 

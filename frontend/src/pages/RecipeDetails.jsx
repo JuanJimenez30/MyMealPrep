@@ -6,8 +6,8 @@ import { useParams, Link } from "react-router-dom";
 function RecipeDetails() {
     const { id } = useParams();
 
-    const [recipe, setRecipe] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [recipe, setRecipe] = useState(null);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -49,7 +49,7 @@ function RecipeDetails() {
     if (error) {
         return (
             <div className="error-message">
-                <p>{error}</p>;
+                <p>{error}</p>
                 <Link to="/discover">Back to Discover</Link>
             </div>
         );
@@ -66,7 +66,7 @@ function RecipeDetails() {
         const measure = recipe[`strMeasure${i}`];
 
         if (ingredient && ingredient.trim() !== "") {
-            ingredients.push(`${measure || ""}  ${ingredients}`.trim());
+            ingredients.push(`${measure || ""}  ${ingredient}`.trim());
         }
     }
 
@@ -75,7 +75,7 @@ function RecipeDetails() {
             <Link to="/discover" className="back-link">Back to Discover Page</Link>
 
             <section className="recipe-overview">
-                <img src={recipe.strMealThumb} alt={recipe.strMeal} className="recipe-detail=img"></img>
+                <img src={recipe.strMealThumb} alt={recipe.strMeal} className="recipe-detail-img"></img>
 
                 <div className="recipe-info">
                     <h1>{recipe.strMeal}</h1>
@@ -89,10 +89,10 @@ function RecipeDetails() {
 
             <div className="recipe-detail-content">
                 <section className="ingredients-section">
-                    <h2>Instructions</h2>
+                    <h2>Ingredients</h2>
 
                     <ul>
-                        {ingredients.map((ingredient, index) => (<li key={index}>{ingredients}</li>))}
+                        {ingredients.map((ingredient, index) => (<li key={index}>{ingredient}</li>))}
                     </ul>
                 </section>
 
