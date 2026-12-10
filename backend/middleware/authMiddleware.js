@@ -1,9 +1,11 @@
-function requireAuth(req, res, next){
-    if(req.isAuthenticated && req.isAuthenticated()){
+function requireAuth(req, res, next) {
+    if (req.isAuthenticated && req.isAuthenticated()) {
         return next();
     }
 
-    return res.status(401).json({message: "Unauthorized. Please log in."}); 
+    return res.status(401).json({
+        message: "You must log in first."
+    });
 }
 
 module.exports = requireAuth;

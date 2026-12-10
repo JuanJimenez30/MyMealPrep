@@ -19,7 +19,7 @@ passport.serializeUser((user, done)=> {
 
 passport.deserializeUser(async (id, done)=> {
     try{
-        const user = await userModel.findUserById(id);
+        const user = await userModel.getUserById(id);
 
         return done(null, user || false);
     }
