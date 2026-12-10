@@ -6,8 +6,8 @@ async function getRecipes(userId){
     return result.rows;
 }
 
-async function createRecipe(userId, mealId, mealName, imageUrl){
-    const result = await pool/query("INSERT INTO saved_recipes (user_id, meal_id, meal_name, image_url) VALUES ($1, $2, $3, $4) RETURNING *", [userId, mealId, mealName, imageUrl]);
+async function createRecipe(userId, mealId, mealName, imageUrl) {
+    const result = await pool.query("INSERT INTO saved_recipes (user_id, meal_id, meal_name, image_url) VALUES ($1, $2, $3, $4) RETURNING *",[userId, mealId, mealName, imageUrl]);
 
     return result.rows[0];
 }

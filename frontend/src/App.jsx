@@ -27,7 +27,7 @@ function App() {
 
             <Route path="/myMeals" element={<MyMeals></MyMeals>}></Route>
 
-            <Route path="*" element={<h1>404 - Page Note Found</h1>}></Route>
+            <Route path="*" element={<h1>404 - Page Not Found</h1>}></Route>
           </Routes>
         </main>
 

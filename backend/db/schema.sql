@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS saved_recipes(
     id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL,
     meal_id VARCHAR(50) NOT NULL,
-    mean_name VARCHAR(255) NOT NULL,
+    meal_name VARCHAR(255) NOT NULL,
     image_url TEXT NOT NULL,
     rating INTEGER DEFAULT 1 NOT NULL,
     notes TEXT DEFAULT '' NOT NULL,

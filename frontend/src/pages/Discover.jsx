@@ -51,7 +51,10 @@ function Discover() {
                 <p>Search for delicious meals from all over the world.</p>
 
                 <form className="search-form" onSubmit={handleSearch}>
-                    <input type="text" placeHolder="search for a meal..." value={search} onChange={(event)=>setSearch(event.target.value)}></input>
+                    <input type="text" 
+                    placeholder="search for a meal..." 
+                    value={search} 
+                    onChange={(event)=>setSearch(event.target.value)}></input>
 
                     <button type="submit">Search</button>
                 </form>
