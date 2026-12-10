@@ -1,49 +1,57 @@
 // recipe search page
 
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import RecipeCard from "../components/RecipeCard";
 
 function Discover() {
     const [search, setSearch] = useState("");
     const [recipes, setRecipes] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [submittedSearch, setSubmittedSearch] = useState("chicken");
 
-    async function  fetchRecipes(searchTerm){
-        setLoading(true);
-        setError("");
+    useEffect(() => {
+        async function fetchRecipes() {
+            try {
+                const response = await fetch(
+                    `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(submittedSearch)}`
+                );
 
-        try{
-            const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchTerm)}`);
+                if (!response.ok) {
+                    throw new Error("Failed to retrieve recipes.");
+                }
 
-            if(!response.ok){
-                throw new Error("Failed to load recipes");
+                const data = await response.json();
+
+                setRecipes(data.meals || []);
             }
-
-            const data = await response.json();
-
-            setRecipes(data.meals || []);
+            catch (error) {
+                setError(error.message);
+                setRecipes([]);
+            }
+            finally {
+                setLoading(false);
+            }
         }
 
-        catch(error){
-            setError(error.message);
-            setRecipes([]);
-        }
-        finally{
-            setLoading(false);
-        }
-    }
+        fetchRecipes();
+    }, [submittedSearch]);
 
-    // fetches chicken as the default search when the page loads
-    useEffect(() => {fetchRecipes("chicken");}, []);
-
-    function handleSearch(event){
+    function handleSearch(event) {
         event.preventDefault();
 
-        fetchRecipes(search.trim());
+        const searchTerm = search.trim();
+
+        if (searchTerm === submittedSearch) {
+            return;
+        }
+
+        setLoading(true);
+        setError("");
+        setSubmittedSearch(searchTerm);
     }
 
-    return(
+    return (
         <div className="discover-page">
             <section className="discover-header">
                 <h1>Discover Recipes</h1>
@@ -51,10 +59,10 @@ function Discover() {
                 <p>Search for delicious meals from all over the world.</p>
 
                 <form className="search-form" onSubmit={handleSearch}>
-                    <input type="text" 
-                    placeholder="search for a meal..." 
-                    value={search} 
-                    onChange={(event)=>setSearch(event.target.value)}></input>
+                    <input type="text"
+                        placeholder="search for a meal..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}></input>
 
                     <button type="submit">Search</button>
                 </form>
@@ -72,7 +80,7 @@ function Discover() {
 
                 {/* display the recipe grid if loading is false and there is no error */}
                 {!loading && !error && (<div className="recipe-grid">
-                    {recipes.map((recipe)=>(<RecipeCard key={recipe.idMeal} recipe={recipe}/>))}
+                    {recipes.map((recipe) => (<RecipeCard key={recipe.idMeal} recipe={recipe} />))}
                 </div>)}
 
             </section>

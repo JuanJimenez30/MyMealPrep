@@ -738,3 +738,36 @@
     margin: 0 auto;
   }
 }
+
+/* Authentication controls */
+
+.auth-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-username {
+  font-weight: 600;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .auth-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* Save recipe feedback */
+
+.success-message {
+    color: #52865E;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.save-recipe-bttn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
